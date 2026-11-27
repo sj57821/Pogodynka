@@ -26,7 +26,7 @@ class Measurement
     #[ORM\Column]
     #[Assert\NotBlank(message: 'Temperatura jest wymagana.', groups: ['new', 'edit'])]
     #[Assert\Range(min: -100, max: 100, notInRangeMessage: 'Temperatura musi być pomiędzy {{ min }} a {{ max }}.', groups: ['new', 'edit'])]
-    private ?int $celsius = null;
+    private ?float $celsius = null;
 
     #[ORM\Column]
     private ?int $wind = null;
@@ -66,12 +66,12 @@ class Measurement
         return $this;
     }
 
-    public function getCelsius(): ?int
+    public function getCelsius(): ?float
     {
         return $this->celsius;
     }
 
-    public function setCelsius(int $celsius): static
+    public function setCelsius(float $celsius): static
     {
         $this->celsius = $celsius;
 
@@ -112,5 +112,10 @@ class Measurement
         $this->pressure = $pressure;
 
         return $this;
+    }
+
+    public function getFahrenheit(): float
+    {
+        return ($this->getCelsius() * 9 / 5) + 32;
     }
 }
